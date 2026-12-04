@@ -919,6 +919,7 @@
       *    check on empty contents as normalize-space(.)='' is not ideal
       *    but should work (would probably only fail if we used an empty tag like
       *     <figlink><foo/></figlink> which is unlikely to happen)
+      *
       *-->
   <xsl:template match="figlink[boolean(@id)=false]">
     <xsl:message terminate="yes">
@@ -1132,6 +1133,10 @@
       * NOTE:
       *   automatic numbering of figures, and inclusion in the TOC, is only
       *   for threads (i.e. documents with a root node of 'thread').
+      *
+      *   Special case an error check for figure/text blocks as I had
+      *   forgot it was called caption
+      *
       *-->
   <xsl:template match="figure">
 
@@ -1149,6 +1154,12 @@
     <xsl:if test="boolean(description)=false()">
       <xsl:message terminate="yes">
  ERROR: figure (id=<xsl:value-of select="@id"/>) does not contain a description tag
+      </xsl:message>
+    </xsl:if>
+
+    <xsl:if test="boolean(text)">
+      <xsl:message terminate="yes">
+ ERROR: figure contains a text element; it should probably be a 'caption' element
       </xsl:message>
     </xsl:if>
 
